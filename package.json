@@ -12,8 +12,9 @@
     "deploy": "./deploy.sh"
   },
   "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
     "canvas-confetti": "^1.9.3",
-    "tailwindcss": "^3.4.17"
+    "tailwindcss": "^4.3.5"
   },
   "engines": {
     "node": ">=18.0.0"

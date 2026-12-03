@@ -97,10 +97,10 @@
 <body class="min-h-screen selection:bg-stone-200 selection:text-stone-900">
 
 <!-- Toast Notification -->
-<div id="toast" role="status" aria-live="polite" class="fixed top-5 right-5 z-[100] opacity-0 pointer-events-none transition-all duration-300 translate-y-[-8px] bg-stone-900 text-stone-100 text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg border border-stone-800 backdrop-blur-md flex items-center gap-2"></div>
+<div id="toast" role="status" aria-live="polite" class="fixed top-5 right-5 z-100 opacity-0 pointer-events-none transition-all duration-300 translate-y-[-8px] bg-stone-900 text-stone-100 text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg border border-stone-800 backdrop-blur-md flex items-center gap-2"></div>
 
 <!-- New Session Native Dialog -->
-<dialog id="modal-new" class="bg-transparent p-3 sm:p-4 max-w-lg w-full outline-none m-auto">
+<dialog id="modal-new" class="bg-transparent p-3 sm:p-4 max-w-lg w-full outline-hidden m-auto">
     <div class="bg-white rounded-2xl shadow-xl p-6 sm:p-7 flex flex-col gap-5 border border-stone-200/80">
         <div class="flex items-center justify-between pb-1 border-b border-stone-100">
             <div>
@@ -113,13 +113,13 @@
         <form id="form-new-session" onsubmit="event.preventDefault();" class="flex flex-col gap-4">
             <div class="flex flex-col gap-1.5">
                 <label for="input-person" data-i18n="yourNameLabel" class="text-[11px] font-semibold uppercase tracking-wider text-stone-500">Your Name</label>
-                <input id="input-person" type="text" data-i18n-attr="placeholder" data-i18n="yourNamePlaceholder" placeholder="e.g. Liset or Tibor" maxlength="50" autocapitalize="words" required class="border border-stone-200 rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-stone-900 focus:ring-1 focus:ring-stone-900 bg-stone-50/50 transition-all placeholder:text-stone-400">
+                <input id="input-person" type="text" data-i18n-attr="placeholder" data-i18n="yourNamePlaceholder" placeholder="e.g. Liset or Tibor" maxlength="50" autocapitalize="words" required class="border border-stone-200 rounded-xl px-3.5 py-2.5 text-sm outline-hidden focus:border-stone-900 focus:ring-1 focus:ring-stone-900 bg-stone-50/50 transition-all placeholder:text-stone-400">
             </div>
 
             <div class="flex flex-col gap-1.5">
                 <span data-i18n="categoryLabel" class="text-[11px] font-semibold uppercase tracking-wider text-stone-500">Category</span>
                 <div class="grid grid-cols-3 gap-2">
-                    <button type="button" data-cat="Girls" data-i18n="catGirls" class="cat-btn border border-stone-900 bg-stone-900 text-stone-50 font-medium py-2 rounded-xl text-xs sm:text-sm transition-all shadow-sm">Girls</button>
+                    <button type="button" data-cat="Girls" data-i18n="catGirls" class="cat-btn border border-stone-900 bg-stone-900 text-stone-50 font-medium py-2 rounded-xl text-xs sm:text-sm transition-all shadow-xs">Girls</button>
                     <button type="button" data-cat="Boys" data-i18n="catBoys" class="cat-btn border border-stone-200 bg-white text-stone-600 font-medium py-2 rounded-xl text-xs sm:text-sm transition-all hover:bg-stone-50">Boys</button>
                     <button type="button" data-cat="Unisex" data-i18n="catUnisex" class="cat-btn border border-stone-200 bg-white text-stone-600 font-medium py-2 rounded-xl text-xs sm:text-sm transition-all hover:bg-stone-50">Unisex</button>
                 </div>
@@ -129,7 +129,7 @@
             <div class="flex items-center justify-between border-b border-stone-200/80 pb-2">
                 <span class="text-[11px] font-semibold uppercase tracking-wider text-stone-500">Add Names</span>
                 <div class="inline-flex rounded-lg bg-stone-100 p-0.5" role="tablist">
-                    <button type="button" id="tab-btn-starter" class="px-3 py-1 text-xs font-semibold rounded-md transition-all bg-white text-stone-900 shadow-xs flex items-center gap-1">
+                    <button type="button" id="tab-btn-starter" class="px-3 py-1 text-xs font-semibold rounded-md transition-all bg-white text-stone-900 shadow-2xs flex items-center gap-1">
                         <span data-i18n="tabStarterPacks">⚡ Top Starter Lists</span>
                     </button>
                     <button type="button" id="tab-btn-paste" class="px-3 py-1 text-xs font-medium rounded-md transition-all text-stone-600 hover:text-stone-900 flex items-center gap-1">
@@ -143,43 +143,43 @@
                 <div class="flex items-center justify-between flex-wrap gap-2">
                     <div class="flex items-center gap-2">
                         <span data-i18n="topListsTitle" class="text-[11px] font-semibold text-stone-700 uppercase tracking-wider">Top Lists</span>
-                        <label id="include-unisex-container" class="inline-flex items-center gap-1 cursor-pointer select-none text-[11px] font-medium text-stone-600 hover:text-stone-900 bg-white px-2 py-0.5 rounded border border-stone-200 shadow-xs transition-colors">
-                            <input type="checkbox" id="toggle-include-unisex" class="w-3 h-3 rounded accent-stone-900 text-stone-900 cursor-pointer">
+                        <label id="include-unisex-container" class="inline-flex items-center gap-1 cursor-pointer select-none text-[11px] font-medium text-stone-600 hover:text-stone-900 bg-white px-2 py-0.5 rounded-sm border border-stone-200 shadow-2xs transition-colors">
+                            <input type="checkbox" id="toggle-include-unisex" class="w-3 h-3 rounded-sm accent-stone-900 text-stone-900 cursor-pointer">
                             <span data-i18n="includeUnisex">+ Include Unisex</span>
                         </label>
                     </div>
                     <div class="inline-flex rounded-lg bg-stone-200/70 p-0.5" role="group" aria-label="Preset list size">
-                        <button type="button" data-count="50" class="count-btn px-2.5 py-0.5 text-[11px] font-semibold rounded-md transition-all bg-stone-900 text-white shadow-xs">Top 50</button>
+                        <button type="button" data-count="50" class="count-btn px-2.5 py-0.5 text-[11px] font-semibold rounded-md transition-all bg-stone-900 text-white shadow-2xs">Top 50</button>
                         <button type="button" data-count="100" class="count-btn px-2.5 py-0.5 text-[11px] font-medium rounded-md transition-all text-stone-600 hover:text-stone-900">100</button>
                         <button type="button" data-count="150" class="count-btn px-2.5 py-0.5 text-[11px] font-medium rounded-md transition-all text-stone-600 hover:text-stone-900">150</button>
                         <button type="button" data-count="200" class="count-btn px-2.5 py-0.5 text-[11px] font-medium rounded-md transition-all text-stone-600 hover:text-stone-900">200</button>
                     </div>
                 </div>
                 <div id="cultural-pills" class="flex flex-wrap items-center gap-1.5">
-                    <button type="button" data-culture="Dutch" data-i18n="cultureDutch" class="culture-btn text-xs font-medium px-3 py-1.5 rounded-lg border shadow-xs transition-all active:scale-[0.98]">
+                    <button type="button" data-culture="Dutch" data-i18n="cultureDutch" class="culture-btn text-xs font-medium px-3 py-1.5 rounded-lg border shadow-2xs transition-all active:scale-[0.98]">
                         Dutch
                     </button>
-                    <button type="button" data-culture="Arabic" data-i18n="cultureArabic" class="culture-btn text-xs font-medium px-3 py-1.5 rounded-lg border shadow-xs transition-all active:scale-[0.98]">
+                    <button type="button" data-culture="Arabic" data-i18n="cultureArabic" class="culture-btn text-xs font-medium px-3 py-1.5 rounded-lg border shadow-2xs transition-all active:scale-[0.98]">
                         Arabic
                     </button>
-                    <button type="button" data-culture="English" data-i18n="cultureEnglish" class="culture-btn text-xs font-medium px-3 py-1.5 rounded-lg border shadow-xs transition-all active:scale-[0.98]">
+                    <button type="button" data-culture="English" data-i18n="cultureEnglish" class="culture-btn text-xs font-medium px-3 py-1.5 rounded-lg border shadow-2xs transition-all active:scale-[0.98]">
                         English
                     </button>
-                    <button type="button" data-culture="French" data-i18n="cultureFrench" class="culture-btn text-xs font-medium px-3 py-1.5 rounded-lg border shadow-xs transition-all active:scale-[0.98]">
+                    <button type="button" data-culture="French" data-i18n="cultureFrench" class="culture-btn text-xs font-medium px-3 py-1.5 rounded-lg border shadow-2xs transition-all active:scale-[0.98]">
                         French
                     </button>
-                    <button type="button" data-culture="Spanish" data-i18n="cultureSpanish" class="culture-btn text-xs font-medium px-3 py-1.5 rounded-lg border shadow-xs transition-all active:scale-[0.98]">
+                    <button type="button" data-culture="Spanish" data-i18n="cultureSpanish" class="culture-btn text-xs font-medium px-3 py-1.5 rounded-lg border shadow-2xs transition-all active:scale-[0.98]">
                         Spanish
                     </button>
-                    <button type="button" data-culture="Nordic" data-i18n="cultureNordic" class="culture-btn text-xs font-medium px-3 py-1.5 rounded-lg border shadow-xs transition-all active:scale-[0.98]">
+                    <button type="button" data-culture="Nordic" data-i18n="cultureNordic" class="culture-btn text-xs font-medium px-3 py-1.5 rounded-lg border shadow-2xs transition-all active:scale-[0.98]">
                         Nordic
                     </button>
                 </div>
                 <div class="flex items-center justify-between pt-1 border-t border-stone-200/50">
-                    <button type="button" id="btn-load-current-preset" class="text-xs bg-stone-900 hover:bg-stone-800 text-white font-medium px-3 py-1.5 rounded-lg transition-all active:scale-95 shadow-xs flex items-center gap-1.5">
+                    <button type="button" id="btn-load-current-preset" class="text-xs bg-stone-900 hover:bg-stone-800 text-white font-medium px-3 py-1.5 rounded-lg transition-all active:scale-95 shadow-2xs flex items-center gap-1.5">
                         <span id="load-preset-text">⚡ Load Top 50 Dutch</span>
                     </button>
-                    <button id="pack-clear" data-i18n="clearAll" type="button" class="text-xs text-stone-500 hover:text-stone-800 font-medium px-2 py-1 rounded transition-colors">
+                    <button id="pack-clear" data-i18n="clearAll" type="button" class="text-xs text-stone-500 hover:text-stone-800 font-medium px-2 py-1 rounded-sm transition-colors">
                         Clear All
                     </button>
                 </div>
@@ -193,9 +193,9 @@
                     </label>
                     <span id="pasted-count-badge" class="text-[11px] text-stone-500 font-medium">(0 names detected)</span>
                 </div>
-                <textarea id="textarea-custom-paste" rows="4" class="w-full border border-stone-200 rounded-xl p-3 text-sm resize-none outline-none focus:border-stone-900 focus:ring-1 focus:ring-stone-900 bg-white font-sans leading-relaxed transition-all placeholder:text-stone-400" placeholder="Noor&#10;Olivia&#10;Mila&#10;Emma&#10;..."></textarea>
+                <textarea id="textarea-custom-paste" rows="4" class="w-full border border-stone-200 rounded-xl p-3 text-sm resize-none outline-hidden focus:border-stone-900 focus:ring-1 focus:ring-stone-900 bg-white font-sans leading-relaxed transition-all placeholder:text-stone-400" placeholder="Noor&#10;Olivia&#10;Mila&#10;Emma&#10;..."></textarea>
                 <div class="flex items-center justify-between gap-2">
-                    <button type="button" id="btn-apply-pasted" class="w-full bg-stone-900 hover:bg-stone-800 text-stone-50 font-medium py-2 rounded-xl text-xs sm:text-sm transition-all shadow-xs flex items-center justify-center gap-1.5">
+                    <button type="button" id="btn-apply-pasted" class="w-full bg-stone-900 hover:bg-stone-800 text-stone-50 font-medium py-2 rounded-xl text-xs sm:text-sm transition-all shadow-2xs flex items-center justify-center gap-1.5">
                         <span id="apply-pasted-text">Use this list (0 names) →</span>
                     </button>
                 </div>
@@ -216,8 +216,8 @@
 
                 <!-- Quick Add Input -->
                 <div id="quick-add-container" class="flex gap-1.5">
-                    <input id="input-quick-add" type="text" data-i18n-attr="placeholder" data-i18n="quickAddPlaceholder" placeholder="Type a name & press Enter (or paste)..." class="flex-1 border border-stone-200 rounded-xl px-3.5 py-2 text-sm outline-none focus:border-stone-900 focus:ring-1 focus:ring-stone-900 bg-stone-50/50 transition-all placeholder:text-stone-400">
-                    <button id="btn-quick-add" type="button" class="bg-stone-900 hover:bg-stone-800 text-stone-50 px-3.5 py-2 rounded-xl text-xs font-medium transition-all active:scale-95 shadow-xs">
+                    <input id="input-quick-add" type="text" data-i18n-attr="placeholder" data-i18n="quickAddPlaceholder" placeholder="Type a name & press Enter (or paste)..." class="flex-1 border border-stone-200 rounded-xl px-3.5 py-2 text-sm outline-hidden focus:border-stone-900 focus:ring-1 focus:ring-stone-900 bg-stone-50/50 transition-all placeholder:text-stone-400">
+                    <button id="btn-quick-add" type="button" class="bg-stone-900 hover:bg-stone-800 text-stone-50 px-3.5 py-2 rounded-xl text-xs font-medium transition-all active:scale-95 shadow-2xs">
                         <span data-i18n="addBtn">Add</span>
                     </button>
                 </div>
@@ -236,7 +236,7 @@
                 </div>
             </div>
 
-            <button id="modal-start" type="submit" class="w-full bg-stone-900 hover:bg-stone-800 text-stone-50 font-medium py-3 rounded-xl transition-all active:scale-[0.99] text-sm shadow-sm flex items-center justify-center gap-1.5 mt-1">
+            <button id="modal-start" type="submit" class="w-full bg-stone-900 hover:bg-stone-800 text-stone-50 font-medium py-3 rounded-xl transition-all active:scale-[0.99] text-sm shadow-xs flex items-center justify-center gap-1.5 mt-1">
                 <span data-i18n="startRanking">Start Ranking</span>
                 <span>→</span>
             </button>
@@ -245,7 +245,7 @@
 </dialog>
 
 <!-- Import Native Dialog -->
-<dialog id="modal-import" class="bg-transparent p-3 sm:p-4 max-w-md w-full outline-none m-auto">
+<dialog id="modal-import" class="bg-transparent p-3 sm:p-4 max-w-md w-full outline-hidden m-auto">
     <div class="bg-white rounded-2xl shadow-xl p-6 sm:p-7 flex flex-col gap-4 border border-stone-200/80">
         <div class="flex items-center justify-between pb-1 border-b border-stone-100">
             <div>
@@ -270,8 +270,8 @@
                     <label for="import-paste-area" data-i18n="sharedJsonLabel" class="text-[11px] font-semibold uppercase tracking-wider text-stone-500">Shared JSON</label>
                     <button id="paste-clipboard-btn" data-i18n="pasteClipboardBtn" type="button" class="text-xs text-stone-600 hover:text-stone-900 hover:underline font-medium">Paste clipboard</button>
                 </div>
-                <textarea id="import-paste-area" data-i18n-attr="placeholder" data-i18n="pastePlaceholder" rows="4" class="border border-stone-200 rounded-xl p-2.5 text-xs font-mono resize-none outline-none focus:border-stone-900 focus:ring-1 focus:ring-stone-900 bg-stone-50/50 placeholder:text-stone-400" placeholder='Paste exported JSON text here...'></textarea>
-                <button id="import-paste-btn" data-i18n="importSessionsBtn" type="button" class="w-full bg-stone-900 hover:bg-stone-800 text-stone-50 font-medium py-2.5 rounded-xl transition-all active:scale-[0.99] text-xs sm:text-sm shadow-sm">
+                <textarea id="import-paste-area" data-i18n-attr="placeholder" data-i18n="pastePlaceholder" rows="4" class="border border-stone-200 rounded-xl p-2.5 text-xs font-mono resize-none outline-hidden focus:border-stone-900 focus:ring-1 focus:ring-stone-900 bg-stone-50/50 placeholder:text-stone-400" placeholder='Paste exported JSON text here...'></textarea>
+                <button id="import-paste-btn" data-i18n="importSessionsBtn" type="button" class="w-full bg-stone-900 hover:bg-stone-800 text-stone-50 font-medium py-2.5 rounded-xl transition-all active:scale-[0.99] text-xs sm:text-sm shadow-xs">
                     Import Sessions
                 </button>
             </div>
@@ -280,7 +280,7 @@
 </dialog>
 
 <!-- Export Native Dialog -->
-<dialog id="modal-export" class="bg-transparent p-3 sm:p-4 max-w-md w-full outline-none m-auto">
+<dialog id="modal-export" class="bg-transparent p-3 sm:p-4 max-w-md w-full outline-hidden m-auto">
     <div class="bg-white rounded-2xl shadow-xl p-6 sm:p-7 flex flex-col gap-4 border border-stone-200/80">
         <div class="flex items-center justify-between pb-1 border-b border-stone-100">
             <div>
@@ -295,7 +295,7 @@
         </p>
 
         <div class="flex flex-col gap-2.5">
-            <button id="export-native-share" type="button" class="w-full bg-stone-900 hover:bg-stone-800 text-stone-50 font-medium py-2.5 px-4 rounded-xl text-xs sm:text-sm transition-all active:scale-[0.99] flex items-center justify-center gap-2 shadow-sm">
+            <button id="export-native-share" type="button" class="w-full bg-stone-900 hover:bg-stone-800 text-stone-50 font-medium py-2.5 px-4 rounded-xl text-xs sm:text-sm transition-all active:scale-[0.99] flex items-center justify-center gap-2 shadow-xs">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
                 <span data-i18n="shareNativeBtn">Share via App / WhatsApp</span>
             </button>
@@ -314,7 +314,7 @@
 </dialog>
 
 <!-- Partner Session Native Dialog -->
-<dialog id="modal-partner" class="bg-transparent p-3 sm:p-4 max-w-md w-full outline-none m-auto">
+<dialog id="modal-partner" class="bg-transparent p-3 sm:p-4 max-w-md w-full outline-hidden m-auto">
     <div class="bg-white rounded-2xl shadow-xl p-6 sm:p-7 flex flex-col gap-5 border border-stone-200/80">
         <div class="flex items-center justify-between pb-1 border-b border-stone-100">
             <div>
@@ -327,7 +327,7 @@
         <form id="form-partner-session" onsubmit="event.preventDefault();" class="flex flex-col gap-4">
             <div class="flex flex-col gap-1.5">
                 <label for="input-partner-name" data-i18n="partnerNameLabel" class="text-[11px] font-semibold uppercase tracking-wider text-stone-500">Partner's Name</label>
-                <input id="input-partner-name" type="text" data-i18n-attr="placeholder" data-i18n="partnerNamePlaceholder" placeholder="e.g. Tibor or Liset" maxlength="50" autocapitalize="words" required class="border border-stone-200 rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-stone-900 focus:ring-1 focus:ring-stone-900 bg-stone-50/50 transition-all placeholder:text-stone-400">
+                <input id="input-partner-name" type="text" data-i18n-attr="placeholder" data-i18n="partnerNamePlaceholder" placeholder="e.g. Tibor or Liset" maxlength="50" autocapitalize="words" required class="border border-stone-200 rounded-xl px-3.5 py-2.5 text-sm outline-hidden focus:border-stone-900 focus:ring-1 focus:ring-stone-900 bg-stone-50/50 transition-all placeholder:text-stone-400">
             </div>
 
             <div id="partner-modal-info" class="bg-stone-50 rounded-xl p-3 border border-stone-200/70 text-xs text-stone-600 flex items-center gap-2">
@@ -335,7 +335,7 @@
                 <span id="partner-modal-info-text">50 names · Girls</span>
             </div>
 
-            <button id="btn-start-partner-ranking" type="submit" class="w-full bg-stone-900 hover:bg-stone-800 text-stone-50 font-medium py-3 rounded-xl transition-all active:scale-[0.99] text-sm shadow-sm flex items-center justify-center gap-1.5">
+            <button id="btn-start-partner-ranking" type="submit" class="w-full bg-stone-900 hover:bg-stone-800 text-stone-50 font-medium py-3 rounded-xl transition-all active:scale-[0.99] text-sm shadow-xs flex items-center justify-center gap-1.5">
                 <span id="partner-start-btn-text" data-i18n="startRanking">Start Ranking</span>
                 <span>→</span>
             </button>
@@ -359,13 +359,13 @@
             <p data-i18n="appSubtitle" class="text-stone-500 text-xs sm:text-sm mt-0.5">Head-to-head comparison to find the name you both love.</p>
         </div>
         <div class="flex items-center gap-2 flex-wrap">
-            <button id="import-btn" data-i18n="import" class="bg-white hover:bg-stone-50 text-stone-700 border border-stone-200 font-medium px-3 py-2 rounded-xl text-xs sm:text-sm transition-all active:scale-[0.98] shadow-sm">
+            <button id="import-btn" data-i18n="import" class="bg-white hover:bg-stone-50 text-stone-700 border border-stone-200 font-medium px-3 py-2 rounded-xl text-xs sm:text-sm transition-all active:scale-[0.98] shadow-xs">
                 Import
             </button>
-            <button id="export-btn" data-i18n="export" class="bg-white hover:bg-stone-50 text-stone-700 border border-stone-200 font-medium px-3 py-2 rounded-xl text-xs sm:text-sm transition-all active:scale-[0.98] shadow-sm">
+            <button id="export-btn" data-i18n="export" class="bg-white hover:bg-stone-50 text-stone-700 border border-stone-200 font-medium px-3 py-2 rounded-xl text-xs sm:text-sm transition-all active:scale-[0.98] shadow-xs">
                 Export
             </button>
-            <button id="new-session-btn" class="bg-stone-900 hover:bg-stone-800 text-stone-50 font-medium px-3.5 py-2 rounded-xl text-xs sm:text-sm transition-all active:scale-[0.98] shadow-sm flex items-center gap-1">
+            <button id="new-session-btn" class="bg-stone-900 hover:bg-stone-800 text-stone-50 font-medium px-3.5 py-2 rounded-xl text-xs sm:text-sm transition-all active:scale-[0.98] shadow-xs flex items-center gap-1">
                 <span>+</span> <span data-i18n="newSession">New Session</span>
             </button>
         </div>
@@ -381,7 +381,7 @@
             <span id="compare-bar-label" class="text-xs font-medium text-stone-200">2 sessions selected</span>
         </div>
         <div class="flex items-center gap-2">
-            <button id="compare-go-btn" data-i18n="compareSessionsBtn" class="bg-white hover:bg-stone-100 text-stone-900 font-semibold px-3.5 py-1.5 rounded-xl text-xs transition-all active:scale-95 shadow-sm">
+            <button id="compare-go-btn" data-i18n="compareSessionsBtn" class="bg-white hover:bg-stone-100 text-stone-900 font-semibold px-3.5 py-1.5 rounded-xl text-xs transition-all active:scale-95 shadow-xs">
                 Compare →
             </button>
             <button id="compare-clear-btn" class="text-stone-400 hover:text-stone-200 text-xs p-1" aria-label="Clear selection">
@@ -403,7 +403,7 @@
                     <span id="hero-name-left" class="font-serif italic text-2xl sm:text-3xl text-stone-900">Isa</span>
                 </div>
                 <!-- VS badge -->
-                <div data-i18n="duelOr" class="pulse-glow w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-stone-900 text-stone-50 flex items-center justify-center text-[10px] sm:text-xs font-bold uppercase tracking-wider flex-shrink-0 z-10">
+                <div data-i18n="duelOr" class="pulse-glow w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-stone-900 text-stone-50 flex items-center justify-center text-[10px] sm:text-xs font-bold uppercase tracking-wider shrink-0 z-10">
                     or
                 </div>
                 <!-- Right floating card -->

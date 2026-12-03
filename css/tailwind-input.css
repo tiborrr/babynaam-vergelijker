@@ -1,3 +1,47 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+@theme {
+  --font-sans:
+    'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Newsreader', Georgia, serif;
+
+  --color-stone-50: #faf8f5;
+  --color-stone-100: #f4efea;
+  --color-stone-200: #e7dfd5;
+  --color-stone-300: #d5c9bc;
+  --color-stone-400: #a89b8c;
+  --color-stone-500: #7d7063;
+  --color-stone-600: #5a5046;
+  --color-stone-700: #3f3730;
+  --color-stone-800: #2a241f;
+  --color-stone-900: #1c1815;
+
+  /* Keep v3's absolute line heights: v4's unitless ratios shrink the line
+     height of nested text-[10px]/text-[11px] badges. */
+  --text-xs--line-height: 1rem;
+  --text-sm--line-height: 1.25rem;
+  --text-base--line-height: 1.5rem;
+  --text-lg--line-height: 1.75rem;
+  --text-xl--line-height: 1.75rem;
+  --text-2xl--line-height: 2rem;
+  --text-3xl--line-height: 2.25rem;
+  --text-4xl--line-height: 2.5rem;
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
