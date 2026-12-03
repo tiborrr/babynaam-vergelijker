@@ -80,7 +80,7 @@
         variations.forEach(item => {
             const btn = document.createElement('button');
             btn.type = 'button';
-            btn.className = 'inline-flex items-center gap-1 bg-white hover:bg-stone-100 border border-stone-200 px-2 py-0.5 rounded-lg text-xs font-medium text-stone-700 hover:text-stone-900 transition-all active:scale-95 shadow-xs';
+            btn.className = 'inline-flex items-center gap-1 bg-white hover:bg-stone-100 border border-stone-200 px-2 py-0.5 rounded-lg text-xs font-medium text-stone-700 hover:text-stone-900 transition-all active:scale-95 shadow-2xs';
             btn.innerHTML = `<span>+ ${BNR.escapeHtml(item.name)}</span>`;
             btn.title = `Inspired by ${item.basedOn}`;
             btn.addEventListener('click', () => {
@@ -123,7 +123,7 @@
         container.innerHTML = '';
         currentCandidates.forEach((name, index) => {
             const chip = document.createElement('span');
-            chip.className = 'inline-flex items-center gap-1 bg-white border border-stone-200/90 text-stone-800 px-2.5 py-1 rounded-lg text-xs font-medium shadow-xs hover:border-stone-400 transition-all group';
+            chip.className = 'inline-flex items-center gap-1 bg-white border border-stone-200/90 text-stone-800 px-2.5 py-1 rounded-lg text-xs font-medium shadow-2xs hover:border-stone-400 transition-all group';
             chip.innerHTML = `
                 <span class="font-sans">${BNR.escapeHtml(name)}</span>
                 <button type="button" data-index="${index}" class="text-stone-300 group-hover:text-stone-600 hover:text-rose-600 p-0.5 rounded-md transition-colors leading-none font-bold" title="Remove">&times;</button>
@@ -167,10 +167,10 @@
             const isMatch = btn.dataset.culture === activeCulture;
             const cultName = getLocalizedCulture(btn.dataset.culture);
             if (isMatch) {
-                btn.className = 'culture-btn text-xs font-semibold px-3 py-1.5 rounded-lg border border-stone-900 bg-stone-900 text-stone-50 shadow-xs transition-all active:scale-[0.98] flex items-center gap-1';
+                btn.className = 'culture-btn text-xs font-semibold px-3 py-1.5 rounded-lg border border-stone-900 bg-stone-900 text-stone-50 shadow-2xs transition-all active:scale-[0.98] flex items-center gap-1';
                 btn.innerHTML = `<span>✓ ${BNR.escapeHtml(cultName)}</span>`;
             } else {
-                btn.className = 'culture-btn text-xs font-medium px-3 py-1.5 rounded-lg border border-stone-200 bg-white text-stone-700 hover:bg-stone-100 shadow-xs transition-all active:scale-[0.98]';
+                btn.className = 'culture-btn text-xs font-medium px-3 py-1.5 rounded-lg border border-stone-200 bg-white text-stone-700 hover:bg-stone-100 shadow-2xs transition-all active:scale-[0.98]';
                 btn.innerHTML = BNR.escapeHtml(cultName);
             }
         });
@@ -179,7 +179,7 @@
         document.querySelectorAll('.count-btn').forEach(btn => {
             const count = parseInt(btn.dataset.count, 10);
             if (count === selectedPresetCount) {
-                btn.className = 'count-btn px-2.5 py-0.5 text-[11px] font-semibold rounded-md transition-all bg-stone-900 text-white shadow-xs';
+                btn.className = 'count-btn px-2.5 py-0.5 text-[11px] font-semibold rounded-md transition-all bg-stone-900 text-white shadow-2xs';
             } else {
                 btn.className = 'count-btn px-2.5 py-0.5 text-[11px] font-medium rounded-md transition-all text-stone-600 hover:text-stone-900';
             }
@@ -227,18 +227,18 @@
     function setSourceTab(tab) {
         if (tab === 'starter') {
             tabBtnStarter?.classList.replace('text-stone-600', 'text-stone-900');
-            tabBtnStarter?.classList.add('bg-white', 'font-semibold', 'shadow-xs');
+            tabBtnStarter?.classList.add('bg-white', 'font-semibold', 'shadow-2xs');
             tabBtnPaste?.classList.replace('text-stone-900', 'text-stone-600');
-            tabBtnPaste?.classList.remove('bg-white', 'font-semibold', 'shadow-xs');
+            tabBtnPaste?.classList.remove('bg-white', 'font-semibold', 'shadow-2xs');
             tabBtnPaste?.classList.add('font-medium');
 
             panelStarter?.classList.remove('hidden');
             panelPaste?.classList.add('hidden');
         } else {
             tabBtnPaste?.classList.replace('text-stone-600', 'text-stone-900');
-            tabBtnPaste?.classList.add('bg-white', 'font-semibold', 'shadow-xs');
+            tabBtnPaste?.classList.add('bg-white', 'font-semibold', 'shadow-2xs');
             tabBtnStarter?.classList.replace('text-stone-900', 'text-stone-600');
-            tabBtnStarter?.classList.remove('bg-white', 'font-semibold', 'shadow-xs');
+            tabBtnStarter?.classList.remove('bg-white', 'font-semibold', 'shadow-2xs');
             tabBtnStarter?.classList.add('font-medium');
 
             panelPaste?.classList.remove('hidden');
@@ -492,7 +492,7 @@
         document.querySelectorAll('.cat-btn').forEach(b => {
             const active = b.dataset.cat === selectedCat;
             if (active) {
-                b.className = 'cat-btn border border-stone-900 bg-stone-900 text-stone-50 font-medium py-2 rounded-xl text-xs sm:text-sm transition-all shadow-sm';
+                b.className = 'cat-btn border border-stone-900 bg-stone-900 text-stone-50 font-medium py-2 rounded-xl text-xs sm:text-sm transition-all shadow-xs';
             } else {
                 b.className = 'cat-btn border border-stone-200 bg-white text-stone-600 font-medium py-2 rounded-xl text-xs sm:text-sm transition-all hover:bg-stone-50';
             }
@@ -656,10 +656,10 @@
             p1PillClass = 'border-stone-900 bg-stone-900 text-stone-50';
         } else if (s1InProgress) {
             p1Status = `⏳ ${BNR.escapeHtml(partner1.person)}`;
-            p1PillClass = 'border-stone-900 bg-stone-900 text-stone-50 shadow-sm';
+            p1PillClass = 'border-stone-900 bg-stone-900 text-stone-50 shadow-xs';
         } else {
             p1Status = BNR_I18N.t('flowStep1Waiting');
-            p1PillClass = 'border-stone-900 bg-stone-900 text-stone-50 shadow-sm';
+            p1PillClass = 'border-stone-900 bg-stone-900 text-stone-50 shadow-xs';
         }
 
         let p2Status = '';
@@ -669,10 +669,10 @@
             p2PillClass = 'border-stone-900 bg-stone-900 text-stone-50';
         } else if (s2InProgress) {
             p2Status = `⏳ ${BNR.escapeHtml(partner2.person)}`;
-            p2PillClass = 'border-stone-900 bg-stone-900 text-stone-50 shadow-sm';
+            p2PillClass = 'border-stone-900 bg-stone-900 text-stone-50 shadow-xs';
         } else if (s1Done) {
             p2Status = `👉 ${BNR_I18N.t('nextStepPartnerPrompt')}`;
-            p2PillClass = 'border-stone-900 bg-stone-900 text-stone-50 shadow-sm';
+            p2PillClass = 'border-stone-900 bg-stone-900 text-stone-50 shadow-xs';
         } else {
             p2Status = BNR_I18N.t('flowStep2Waiting');
             p2PillClass = 'border-stone-200/80 bg-white text-stone-500';
@@ -682,7 +682,7 @@
         let p3PillClass = '';
         if (bothReady) {
             p3Status = `🎉 ${BNR_I18N.t('compare')}`;
-            p3PillClass = 'border-stone-900 bg-stone-900 text-stone-50 shadow-sm';
+            p3PillClass = 'border-stone-900 bg-stone-900 text-stone-50 shadow-xs';
         } else {
             p3Status = BNR_I18N.t('flowStep3Waiting');
             p3PillClass = 'border-stone-200/80 bg-white text-stone-500';
@@ -706,7 +706,7 @@
                             ${BNR_I18N.t('step1ActionCardSub')}
                         </p>
                     </div>
-                    <button type="button" id="flow-btn-start-step1" class="bg-stone-900 hover:bg-stone-800 text-stone-50 font-medium px-5 py-3 rounded-xl text-xs sm:text-sm shadow-sm active:scale-[0.98] transition-all flex items-center gap-1.5 flex-shrink-0">
+                    <button type="button" id="flow-btn-start-step1" class="bg-stone-900 hover:bg-stone-800 text-stone-50 font-medium px-5 py-3 rounded-xl text-xs sm:text-sm shadow-xs active:scale-[0.98] transition-all flex items-center gap-1.5 shrink-0">
                         <span data-i18n="startStep1Btn">${BNR_I18N.t('startStep1Btn')}</span>
                         <span>→</span>
                     </button>
@@ -728,7 +728,7 @@
                             ${BNR_I18N.t('inProgressCardSub', { count: partner1.names.length })}
                         </p>
                     </div>
-                    <a href="ranker.html?session=${encodeURIComponent(partner1.id)}" class="bg-stone-900 hover:bg-stone-800 text-stone-50 font-medium px-5 py-3 rounded-xl text-xs sm:text-sm shadow-sm active:scale-[0.98] transition-all flex items-center gap-1.5 flex-shrink-0">
+                    <a href="ranker.html?session=${encodeURIComponent(partner1.id)}" class="bg-stone-900 hover:bg-stone-800 text-stone-50 font-medium px-5 py-3 rounded-xl text-xs sm:text-sm shadow-xs active:scale-[0.98] transition-all flex items-center gap-1.5 shrink-0">
                         <span>${BNR_I18N.t('continueRankingBtn', { name: BNR.escapeHtml(partner1.person) })}</span>
                     </a>
                 </div>
@@ -752,11 +752,11 @@
                             ${BNR_I18N.t('nextStepPartnerSub')}
                         </p>
                         <div class="flex flex-wrap gap-2.5">
-                            <button type="button" id="flow-btn-partner-device" class="bg-stone-900 hover:bg-stone-800 text-stone-50 font-medium px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow-sm active:scale-[0.98] transition-all flex items-center gap-1.5">
+                            <button type="button" id="flow-btn-partner-device" class="bg-stone-900 hover:bg-stone-800 text-stone-50 font-medium px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow-xs active:scale-[0.98] transition-all flex items-center gap-1.5">
                                 <span data-i18n="partnerOnThisDeviceBtn">${BNR_I18N.t('partnerOnThisDeviceBtn')}</span>
                                 <span>→</span>
                             </button>
-                            <button type="button" id="flow-btn-partner-share" class="bg-white hover:bg-stone-100 text-stone-700 border border-stone-200 font-medium px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow-xs active:scale-[0.98] transition-all flex items-center gap-1.5">
+                            <button type="button" id="flow-btn-partner-share" class="bg-white hover:bg-stone-100 text-stone-700 border border-stone-200 font-medium px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow-2xs active:scale-[0.98] transition-all flex items-center gap-1.5">
                                 <span data-i18n="shareLinkWithPartnerBtn">${BNR_I18N.t('shareLinkWithPartnerBtn')}</span>
                             </button>
                         </div>
@@ -779,7 +779,7 @@
                             ${BNR_I18N.t('almostReadySub', { person1: BNR.escapeHtml(partner1.person), person2: BNR.escapeHtml(partner2.person) })}
                         </p>
                     </div>
-                    <a href="ranker.html?session=${encodeURIComponent(partner2.id)}" class="bg-stone-900 hover:bg-stone-800 text-stone-50 font-medium px-5 py-3 rounded-xl text-xs sm:text-sm shadow-sm active:scale-[0.98] transition-all flex items-center gap-1.5 flex-shrink-0">
+                    <a href="ranker.html?session=${encodeURIComponent(partner2.id)}" class="bg-stone-900 hover:bg-stone-800 text-stone-50 font-medium px-5 py-3 rounded-xl text-xs sm:text-sm shadow-xs active:scale-[0.98] transition-all flex items-center gap-1.5 shrink-0">
                         <span>${BNR_I18N.t('continueRankingBtn', { name: BNR.escapeHtml(partner2.person) })}</span>
                     </a>
                 </div>
@@ -800,7 +800,7 @@
                             ${BNR_I18N.t('readyToCompareSub', { person1: BNR.escapeHtml(partner1.person), person2: BNR.escapeHtml(partner2.person) })}
                         </p>
                     </div>
-                    <a href="compare.html?a=${encodeURIComponent(partner1.id)}&b=${encodeURIComponent(partner2.id)}" class="bg-stone-900 hover:bg-stone-800 text-stone-50 font-semibold px-6 py-3.5 rounded-xl text-xs sm:text-sm shadow-md active:scale-[0.98] transition-all flex items-center gap-1.5 flex-shrink-0">
+                    <a href="compare.html?a=${encodeURIComponent(partner1.id)}&b=${encodeURIComponent(partner2.id)}" class="bg-stone-900 hover:bg-stone-800 text-stone-50 font-semibold px-6 py-3.5 rounded-xl text-xs sm:text-sm shadow-md active:scale-[0.98] transition-all flex items-center gap-1.5 shrink-0">
                         <span data-i18n="viewMatchBtn">${BNR_I18N.t('viewMatchBtn')}</span>
                     </a>
                 </div>
@@ -831,7 +831,7 @@
                 </div>
             </div>
 
-            <div class="bg-gradient-to-br from-white to-stone-50/70 border border-stone-200/90 rounded-2xl p-5 sm:p-6 shadow-[0_4px_16px_-4px_rgba(40,30,20,0.04)]">
+            <div class="bg-linear-to-br from-white to-stone-50/70 border border-stone-200/90 rounded-2xl p-5 sm:p-6 shadow-[0_4px_16px_-4px_rgba(40,30,20,0.04)]">
                 ${actionCardHtml}
             </div>
         `;
@@ -892,15 +892,15 @@
                 const s1 = rankedSessions[0];
                 const s2 = rankedSessions[1];
                 const banner = document.createElement('div');
-                banner.className = 'mb-3.5 bg-gradient-to-r from-stone-900 via-stone-800 to-stone-900 text-stone-100 p-3 sm:p-3.5 rounded-2xl shadow-sm flex items-center justify-between gap-3 border border-stone-800';
+                banner.className = 'mb-3.5 bg-linear-to-r from-stone-900 via-stone-800 to-stone-900 text-stone-100 p-3 sm:p-3.5 rounded-2xl shadow-xs flex items-center justify-between gap-3 border border-stone-800';
                 banner.innerHTML = `
                     <div class="flex items-center gap-2.5 min-w-0">
-                        <span class="text-base flex-shrink-0">💡</span>
+                        <span class="text-base shrink-0">💡</span>
                         <p class="text-xs sm:text-sm font-medium text-stone-200 truncate">
                             ${BNR_I18N.t('quickComparePrompt', { person1: BNR.escapeHtml(s1.person), person2: BNR.escapeHtml(s2.person) })}
                         </p>
                     </div>
-                    <a href="compare.html?a=${encodeURIComponent(s1.id)}&b=${encodeURIComponent(s2.id)}" class="bg-white hover:bg-stone-100 text-stone-900 text-xs font-semibold px-3 py-1.5 rounded-xl shadow-xs transition-all active:scale-95 flex-shrink-0 flex items-center gap-1">
+                    <a href="compare.html?a=${encodeURIComponent(s1.id)}&b=${encodeURIComponent(s2.id)}" class="bg-white hover:bg-stone-100 text-stone-900 text-xs font-semibold px-3 py-1.5 rounded-xl shadow-2xs transition-all active:scale-95 shrink-0 flex items-center gap-1">
                         <span>${BNR_I18N.t('compareNowBtn')}</span>
                         <span>→</span>
                     </a>
@@ -923,8 +923,8 @@
                 card.innerHTML = `
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div class="flex items-start sm:items-center gap-3 min-w-0">
-                            <label class="relative flex items-center justify-center cursor-pointer mt-0.5 sm:mt-0 flex-shrink-0">
-                                <input type="checkbox" class="session-checkbox w-4 h-4 accent-stone-900 cursor-pointer rounded border-stone-300" data-id="${BNR.escapeHtml(s.id)}" title="Select for comparison">
+                            <label class="relative flex items-center justify-center cursor-pointer mt-0.5 sm:mt-0 shrink-0">
+                                <input type="checkbox" class="session-checkbox w-4 h-4 accent-stone-900 cursor-pointer rounded-sm border-stone-300" data-id="${BNR.escapeHtml(s.id)}" title="Select for comparison">
                             </label>
                             <div class="min-w-0 flex-1">
                                 <div class="flex items-center gap-2 flex-wrap">
@@ -938,17 +938,17 @@
                                     ${BNR_I18N.t('activeNamesCount', { count: active })}${deleted > 0 ? ` · ${deleted} ${BNR_I18N.t('removedNamesTitle').toLowerCase()}` : ''} · ${formatDate(s.updatedAt)}
                                 </p>
                             </div>
-                            <button data-action="delete" data-id="${BNR.escapeHtml(s.id)}" class="action-btn sm:hidden text-stone-400 hover:text-stone-700 p-1.5 rounded-lg hover:bg-stone-100 transition-colors flex-shrink-0 ml-auto" title="${BNR_I18N.t('delete')}">
+                            <button data-action="delete" data-id="${BNR.escapeHtml(s.id)}" class="action-btn sm:hidden text-stone-400 hover:text-stone-700 p-1.5 rounded-lg hover:bg-stone-100 transition-colors shrink-0 ml-auto" title="${BNR_I18N.t('delete')}">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
                             </button>
                         </div>
-                        <div class="flex items-center gap-2 pt-2 sm:pt-0 border-t border-stone-100 sm:border-t-0 sm:flex-shrink-0">
+                        <div class="flex items-center gap-2 pt-2 sm:pt-0 border-t border-stone-100 sm:border-t-0 sm:shrink-0">
                             ${isRanked ? `
                             <button data-action="rerank" data-id="${BNR.escapeHtml(s.id)}" class="action-btn flex-1 sm:flex-initial text-xs bg-stone-50 hover:bg-stone-100 text-stone-700 px-3.5 py-2 sm:py-1.5 rounded-lg font-medium transition-all active:scale-[0.98] border border-stone-200/80 text-center" title="${BNR_I18N.t('rerank')}">
                                 ${BNR_I18N.t('rerank')}
                             </button>
                             ` : ''}
-                            <button data-action="open" data-id="${BNR.escapeHtml(s.id)}" class="action-btn flex-1 sm:flex-initial text-xs bg-stone-900 hover:bg-stone-800 text-stone-50 px-4 py-2 sm:py-1.5 rounded-lg font-medium transition-all active:scale-[0.98] shadow-sm text-center">
+                            <button data-action="open" data-id="${BNR.escapeHtml(s.id)}" class="action-btn flex-1 sm:flex-initial text-xs bg-stone-900 hover:bg-stone-800 text-stone-50 px-4 py-2 sm:py-1.5 rounded-lg font-medium transition-all active:scale-[0.98] shadow-xs text-center">
                                 ${isRanked ? BNR_I18N.t('viewResultsBtn') : BNR_I18N.t('continueBtn')}
                             </button>
                             <button data-action="delete" data-id="${BNR.escapeHtml(s.id)}" class="action-btn hidden sm:flex text-stone-400 hover:text-stone-700 p-1.5 rounded-lg hover:bg-stone-100 transition-colors" title="${BNR_I18N.t('delete')}">

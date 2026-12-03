@@ -451,9 +451,9 @@
                 // Ranking badge
                 let rankBadge;
                 if (isRankingActive && index < 3 && currentSort.direction === 'asc') {
-                    rankBadge = `<span class="w-6 h-6 rounded-md bg-stone-900 text-stone-50 flex items-center justify-center font-mono text-[10px] font-semibold mx-auto shadow-xs">#${item.rankRanking}</span>`;
+                    rankBadge = `<span class="w-6 h-6 rounded-md bg-stone-900 text-stone-50 flex items-center justify-center font-mono text-[10px] font-semibold mx-auto shadow-2xs">#${item.rankRanking}</span>`;
                 } else {
-                    rankBadge = `<span class="font-mono text-xs font-semibold ${isRankingActive ? 'text-stone-900 bg-stone-200/90' : 'text-stone-600 bg-stone-100'} px-1.5 py-0.5 rounded text-center inline-block">#${item.rankRanking}</span>`;
+                    rankBadge = `<span class="font-mono text-xs font-semibold ${isRankingActive ? 'text-stone-900 bg-stone-200/90' : 'text-stone-600 bg-stone-100'} px-1.5 py-0.5 rounded-sm text-center inline-block">#${item.rankRanking}</span>`;
                 }
 
                 // Agreement badge
@@ -461,14 +461,14 @@
                 if (isAgreementActive && index < 3 && currentSort.direction === 'asc') {
                     agreementBadge = `
                         <div class="flex flex-col items-center">
-                            <span class="w-6 h-6 rounded-md bg-emerald-700 text-white flex items-center justify-center font-mono text-[10px] font-semibold mx-auto shadow-xs">#${item.rankAgreement}</span>
+                            <span class="w-6 h-6 rounded-md bg-emerald-700 text-white flex items-center justify-center font-mono text-[10px] font-semibold mx-auto shadow-2xs">#${item.rankAgreement}</span>
                             <span class="text-[9px] font-bold text-emerald-800 mt-0.5">${item.agreementPct}%</span>
                         </div>
                     `;
                 } else {
                     agreementBadge = `
                         <div class="flex flex-col items-center">
-                            <span class="font-mono text-xs font-semibold ${isAgreementActive ? 'text-emerald-950 bg-emerald-100 border border-emerald-300' : (item.diff === 0 ? 'text-emerald-800 bg-emerald-50 border border-emerald-200/60' : 'text-stone-600 bg-stone-100')} px-1.5 py-0.5 rounded text-center inline-block">#${item.rankAgreement}</span>
+                            <span class="font-mono text-xs font-semibold ${isAgreementActive ? 'text-emerald-950 bg-emerald-100 border border-emerald-300' : (item.diff === 0 ? 'text-emerald-800 bg-emerald-50 border border-emerald-200/60' : 'text-stone-600 bg-stone-100')} px-1.5 py-0.5 rounded-sm text-center inline-block">#${item.rankAgreement}</span>
                             <span class="text-[9px] font-medium text-stone-500 mt-0.5">${item.agreementPct}%</span>
                         </div>
                     `;
@@ -532,7 +532,7 @@
             deletedNames.forEach(name => {
                 const escapedName = BNR.escapeHtml(name);
                 const chip = document.createElement('div');
-                chip.className = 'inline-flex items-center gap-1.5 bg-white border border-stone-200 px-2.5 py-1 rounded-lg text-xs font-medium shadow-sm';
+                chip.className = 'inline-flex items-center gap-1.5 bg-white border border-stone-200 px-2.5 py-1 rounded-lg text-xs font-medium shadow-xs';
                 chip.innerHTML = `
                     <span class="line-through text-stone-400 font-serif">${escapedName}</span>
                     <button data-action="restore" data-name="${escapedName}" class="text-stone-700 hover:text-stone-900 ml-1 font-sans text-[11px] underline">${BNR_I18N.t('restore')}</button>

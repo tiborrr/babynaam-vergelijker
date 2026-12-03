@@ -96,22 +96,22 @@
         if (tournamentBadge) {
             if (tournament.phase === 'grand_final' || tournament.phase === 'reset_final' || tournament.phase === 'final') {
                 tournamentBadge.textContent = BNR_I18N.t('grandFinal');
-                tournamentBadge.className = 'text-[10px] font-bold uppercase tracking-widest text-amber-900 bg-amber-100 border border-amber-300 px-2.5 py-0.5 rounded-md shadow-xs animate-pulse';
+                tournamentBadge.className = 'text-[10px] font-bold uppercase tracking-widest text-amber-900 bg-amber-100 border border-amber-300 px-2.5 py-0.5 rounded-md shadow-2xs animate-pulse';
             } else if (tournament.phase === 'losers') {
                 tournamentBadge.textContent = BNR_I18N.t('losersRound');
-                tournamentBadge.className = 'text-[10px] font-bold uppercase tracking-widest text-indigo-900 bg-indigo-100 border border-indigo-200 px-2.5 py-0.5 rounded-md shadow-xs';
+                tournamentBadge.className = 'text-[10px] font-bold uppercase tracking-widest text-indigo-900 bg-indigo-100 border border-indigo-200 px-2.5 py-0.5 rounded-md shadow-2xs';
             } else if (tournament.activeCandidates.length === 4) {
                 tournamentBadge.textContent = BNR_I18N.t('semifinals');
-                tournamentBadge.className = 'text-[10px] font-bold uppercase tracking-widest text-stone-800 bg-stone-200 px-2.5 py-0.5 rounded-md shadow-xs';
+                tournamentBadge.className = 'text-[10px] font-bold uppercase tracking-widest text-stone-800 bg-stone-200 px-2.5 py-0.5 rounded-md shadow-2xs';
             } else if (tournament.activeCandidates.length === 8) {
                 tournamentBadge.textContent = BNR_I18N.t('quarterfinals');
-                tournamentBadge.className = 'text-[10px] font-semibold uppercase tracking-widest text-stone-700 bg-stone-200/80 px-2.5 py-0.5 rounded-md shadow-xs';
+                tournamentBadge.className = 'text-[10px] font-semibold uppercase tracking-widest text-stone-700 bg-stone-200/80 px-2.5 py-0.5 rounded-md shadow-2xs';
             } else {
                 tournamentBadge.textContent = BNR_I18N.t('roundOfCount', {
                     round: tournament.roundIndex,
                     count: tournament.activeCandidates.length
                 });
-                tournamentBadge.className = 'text-[10px] font-bold uppercase tracking-widest text-stone-700 bg-stone-200/90 px-2.5 py-0.5 rounded-md shadow-xs';
+                tournamentBadge.className = 'text-[10px] font-bold uppercase tracking-widest text-stone-700 bg-stone-200/90 px-2.5 py-0.5 rounded-md shadow-2xs';
             }
         }
 
@@ -131,11 +131,9 @@
         progressBar.style.width = `${pct}%`;
 
         // Undo button
-        if (tournament.undoStack.length > 0) {
-            undoBtn.classList.remove('hidden');
-        } else {
-            undoBtn.classList.add('hidden');
-        }
+        const canUndo = tournament.undoStack.length > 0;
+        undoBtn.classList.toggle('hidden', !canUndo);
+        undoBtn.classList.toggle('inline-flex', canUndo);
     }
 
     function finishTournament() {
@@ -638,7 +636,7 @@
         variations.forEach(item => {
             const btn = document.createElement('button');
             btn.type = 'button';
-            btn.className = 'inline-flex items-center gap-1.5 bg-stone-100 hover:bg-stone-200 border border-stone-200 px-3 py-2 rounded-xl text-xs font-medium text-stone-800 transition-colors shadow-sm';
+            btn.className = 'inline-flex items-center gap-1.5 bg-stone-100 hover:bg-stone-200 border border-stone-200 px-3 py-2 rounded-xl text-xs font-medium text-stone-800 transition-colors shadow-xs';
             btn.innerHTML = `<span>+ ${BNR.escapeHtml(item.name)}</span>`;
             btn.onclick = () => {
                 pendingAdditions.push(item.name);
@@ -679,8 +677,8 @@
             const rankNumber = String(index + 1).padStart(2, '0');
             const isTop3 = index < 3;
             const rankClass = isTop3
-                ? 'flex-shrink-0 w-8 h-8 flex items-center justify-center bg-stone-900 text-stone-50 rounded-lg font-mono text-xs font-semibold mr-3.5'
-                : 'flex-shrink-0 w-8 h-8 flex items-center justify-center bg-stone-100 text-stone-500 rounded-lg font-mono text-xs font-semibold mr-3.5';
+                ? 'shrink-0 w-8 h-8 flex items-center justify-center bg-stone-900 text-stone-50 rounded-lg font-mono text-xs font-semibold mr-3.5'
+                : 'shrink-0 w-8 h-8 flex items-center justify-center bg-stone-100 text-stone-500 rounded-lg font-mono text-xs font-semibold mr-3.5';
 
             const escapedName = BNR.escapeHtml(name);
 
@@ -689,7 +687,7 @@
                     <span class="${rankClass}">${rankNumber}</span>
                     <span class="font-serif text-lg sm:text-xl font-normal text-stone-900 truncate tracking-tight">${escapedName}</span>
                 </div>
-                <div class="flex items-center gap-1 ml-2 flex-shrink-0">
+                <div class="flex items-center gap-1 ml-2 shrink-0">
                     <button data-action="variations" data-name="${escapedName}" class="text-stone-400 hover:text-amber-700 p-1.5 rounded-lg hover:bg-amber-50 transition-colors" title="${BNR_I18N.t('variationsAction')}">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z"/></svg>
                     </button>
@@ -708,11 +706,11 @@
                 const escapedName = BNR.escapeHtml(name);
                 li.innerHTML = `
                     <div class="flex items-center min-w-0">
-                        <span class="flex-shrink-0 w-8 h-8 flex items-center justify-center bg-amber-100 text-amber-700 rounded-lg font-mono text-xs font-semibold mr-3.5">✨</span>
+                        <span class="shrink-0 w-8 h-8 flex items-center justify-center bg-amber-100 text-amber-700 rounded-lg font-mono text-xs font-semibold mr-3.5">✨</span>
                         <span class="font-serif text-lg sm:text-xl font-normal text-stone-900 truncate tracking-tight">${escapedName}</span>
-                        <span class="ml-2 px-1.5 py-0.5 rounded text-[10px] font-semibold bg-amber-200 text-amber-800 uppercase tracking-widest">${BNR_I18N.t('newBadge')}</span>
+                        <span class="ml-2 px-1.5 py-0.5 rounded-sm text-[10px] font-semibold bg-amber-200 text-amber-800 uppercase tracking-widest">${BNR_I18N.t('newBadge')}</span>
                     </div>
-                    <div class="flex items-center gap-1 ml-2 flex-shrink-0">
+                    <div class="flex items-center gap-1 ml-2 shrink-0">
                         <button data-action="delete-pending" data-name="${escapedName}" class="text-stone-400 hover:text-stone-700 p-1.5 rounded-lg hover:bg-stone-100 transition-colors" title="Delete ${escapedName}">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
                         </button>
@@ -736,7 +734,7 @@
             session.deleted.forEach(name => {
                 const escapedName = BNR.escapeHtml(name);
                 const chip = document.createElement('div');
-                chip.className = 'inline-flex items-center gap-1.5 bg-white border border-stone-200 px-2.5 py-1 rounded-lg text-xs font-medium shadow-sm';
+                chip.className = 'inline-flex items-center gap-1.5 bg-white border border-stone-200 px-2.5 py-1 rounded-lg text-xs font-medium shadow-xs';
                 chip.innerHTML = `
                     <span class="line-through text-stone-400 font-serif">${escapedName}</span>
                     <button data-action="restore" data-name="${escapedName}" class="text-stone-700 hover:text-stone-900 ml-1 font-sans text-[11px] underline">${BNR_I18N.t('restore')}</button>

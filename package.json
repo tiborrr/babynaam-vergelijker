@@ -12,6 +12,7 @@
     "deploy": "./deploy.sh"
   },
   "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
     "canvas-confetti": "^1.9.3",
     "tailwindcss": "^4.3.5"
   },
